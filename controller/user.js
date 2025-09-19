@@ -1,4 +1,3 @@
-const { v4: uuidv4 } = require("uuid");
 const { User } = require("../model/user");
 const { getUser, setUser } = require("../service/auth");
 
@@ -20,7 +19,7 @@ async function handleUserLogin(req, res) {
   });
   if (!user) return res.render("login", { error: "Invalid Password/email" });
   const token = setUser(user);
-  res.cookie("uid", token);
+  res.cookie("token", token);
   return res.status(201).redirect("/");
 }
 

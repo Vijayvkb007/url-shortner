@@ -5,7 +5,7 @@ const PORT = 8000;
 
 const cookieParser = require("cookie-parser");
 
-const { restrictToLoggedinUserOnly } = require("./middleware/auth");
+const { checkForAuthorization, restrictTo } = require("./middleware/auth");
 
 const { urlRoute, redirectRoute } = require("./router/urls");
 const userRoute = require("./router/user");
@@ -28,13 +28,14 @@ app.use(express.json());
 app.use(express.urlencoded());
 app.use(express.raw());
 app.use(cookieParser());
+app.use(checkForAuthorization);
 
 /**
  * Routes to application
  */
 app.use("/", staticRoute);
 app.use("/user/", userRoute);
-app.use("/url/", restrictToLoggedinUserOnly, urlRoute);
+app.use("/url/", restrictTo(["NORMAL", "ADMIN"]), urlRoute);
 app.use("/redirect/", redirectRoute);
 
 /**
